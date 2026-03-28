@@ -890,7 +890,13 @@ Let $G$ be a group.
 \end{exercise}
 
 \begin{sol}
-	Pick some $g_i$ and consider its conjugacy class $\kk_i$. Since $g_i$ commutes with all $g_j$ for $1 \leq j \leq r$, then for any $x \in G$, we have $xg_ix\inv = g_i$ so that $x \in C_G(g_i)$. Therefore, $C_G(g_i) = G$, so that $\kk_i = \set{g_i}$. Since this holds for all $1 \leq i \leq r$, then every conjugacy class of $G$ is a singleton set. Hence, for any $x, y \in G$, we have $xyx\inv = y$, so that $xy = yx$. Therefore, $G$ is abelian.
+	%Pick some $g_i$ and consider its conjugacy class $\kk_i$. Since $g_i$ commutes with all $g_j$ for $1 \leq j \leq r$, then for any $x \in G$, we have $xg_ix\inv = g_i$ so that $x \in C_G(g_i)$. Therefore, $C_G(g_i) = G$, so that $\kk_i = \set{g_i}$. Since this holds for all $1 \leq i \leq r$, then every conjugacy class of $G$ is a singleton set. Hence, for any $x, y \in G$, we have $xyx\inv = y$, so that $xy = yx$. Therefore, $G$ is abelian.
+
+	%Jake: This is a valid solution, but one must be careful to establish that every $x \in G$ is a product of $g_j$'s, ie $G = \langle g_1, \ldots, g_r \rangle$. This can be done like so: Let $H := \langle g_1, \ldots, g_r \rangle$, and pick an arbitrary $x \in G$, which must belong to some conjugacy class $\mathcal{K}$. We have that $H \cap \mathcal{K}$ is nonempty, so take some $h \in H \cap \mathcal{K}$. There exists $g \in G$ such that $x = ghg^{-1}$, so $x \in gHg^{-1} \subseteq \bigcup_{g \in G} gHg^{-1}$. But $x$ was arbitrary, so $G \subseteq \bigcup_{g \in G} gHg^{-1}$. By \hyperref[ex4.3.24]{Exercise 4.3.24}, we see that $H$ cannot be proper; therefore, $G = H$.
+
+	%Jake: I present a different solution below, based on the class equation.
+
+	Suppose that $g_1, \cdots, g_s \notin Z(G)$, where $s < r$ (at least $1 \in Z(G)$). Note that $g_1, \cdots, g_r \in C_G(g_i)$ for all $g_i$, so $|C_G(g_i)| \geq r$ and, as such, $|G : C_G(g_i)| \leq |G|/r$. The class equation then reads $|G| = |Z(G)| + \sum_{i=1}^s |G : C_G(g_i)| \leq (r-s) + s \cdot |G|/r$. Rearranging, we obtain $|G| \leq r$ --- this only makes sense if $G$ is abelian.
 \end{sol}
 
 \begin{exercise}
